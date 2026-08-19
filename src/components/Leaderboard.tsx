@@ -281,15 +281,17 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
 
         {/* 3. Category Filter Tabs */}
         <div
+          className="hide-scrollbar"
           style={{
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center',
             gap: '0.5rem',
             overflowX: 'auto',
             paddingBottom: '0.75rem',
-            marginBottom: '3rem',
-            maxWidth: '100%'
+            marginBottom: '2.5rem',
+            maxWidth: '100%',
+            WebkitOverflowScrolling: 'touch',
+            touchAction: 'pan-x'
           }}
         >
           {leaderboardCategories.map((cat) => {

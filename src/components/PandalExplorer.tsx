@@ -161,17 +161,18 @@ export const PandalExplorer: React.FC<PandalExplorerProps> = ({
           </div>
         </div>
 
-        {/* 3. Category Tabs (Horizontally scrollable on mobile) */}
+        {/* 3. Category Tabs (Horizontally scrollable & swipeable on mobile) */}
         <div
+          className="hide-scrollbar"
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '0.6rem',
+            gap: '0.5rem',
             overflowX: 'auto',
-            paddingBottom: '0.85rem',
-            marginBottom: '1.75rem',
+            paddingBottom: '0.65rem',
+            marginBottom: '1.5rem',
             WebkitOverflowScrolling: 'touch',
-            scrollbarWidth: 'none'
+            touchAction: 'pan-x'
           }}
         >
           {CATEGORIES_DATA.map((cat) => {
@@ -183,25 +184,25 @@ export const PandalExplorer: React.FC<PandalExplorerProps> = ({
                 onClick={() => setSelectedCategory(cat.id)}
                 style={{
                   whiteSpace: 'nowrap',
-                  padding: '0.55rem 1.15rem',
+                  padding: '0.5rem 1.1rem',
                   borderRadius: 'var(--radius-full)',
                   border: isSelected ? '1.5px solid var(--color-gold)' : '1px solid var(--color-cream-border)',
                   background: isSelected ? 'linear-gradient(135deg, #4A0E17, #721422)' : '#FFF',
                   color: isSelected ? '#FFF' : 'var(--color-text-primary)',
                   fontFamily: 'var(--font-bengali-ui)',
-                  fontSize: '0.95rem',
+                  fontSize: '0.92rem',
                   fontWeight: isSelected ? '700' : '600',
                   cursor: 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.4rem',
+                  gap: '0.35rem',
                   boxShadow: isSelected ? '0 4px 14px rgba(74, 14, 23, 0.25)' : 'none',
                   transition: 'all 0.2s ease',
                   flexShrink: 0
                 }}
               >
                 <span>{cat.icon}</span>
-                <span>{cat.name}</span>
+                <span>{cat.shortName || cat.name}</span>
               </button>
             );
           })}

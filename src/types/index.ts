@@ -89,6 +89,7 @@ export interface VoteRecord {
 export interface CategoryInfo {
   id: CategoryId;
   name: string;
+  shortName?: string;
   icon: string;
   tagline: string;
   badgeColor: string;

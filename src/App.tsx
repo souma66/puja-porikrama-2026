@@ -784,7 +784,12 @@ export function App() {
         <MobileBottomNav
           currentTab={currentTab}
           onSelectTab={handleSelectTab}
-          onOpenQuickVoteModal={() => setIsQuickVoteOpen(true)}
+          currentUser={currentUser}
+          onNavigateLogin={() => handleSelectTab('login')}
+          onNavigateProfile={() => handleSelectTab('profile')}
+          onLogout={handleLogout}
+          isMuted={isMuted}
+          onToggleAudio={handleToggleAudio}
         />
       )}
 
